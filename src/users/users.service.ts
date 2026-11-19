@@ -75,10 +75,13 @@ export class UsersService {
   }
 
   async restoreById(id: number): Promise<void> {
-    const user: User = await this.getActiveEntityById(id);
-    user.active = true;
-    await this.repository.save(user);
+    const user: User | null = await this.repository.findById(id);
+    if (user) {
+      user.active = true;
+      await this.repository.save(user);
+    }
   }
+
 
   async setRole(id: number, role: Role): Promise<void> {
     const user: User = await this.getActiveEntityById(id);
