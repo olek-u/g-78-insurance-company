@@ -7,6 +7,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AiModule } from './ai/ai.module.js';
 import { EmbeddingsModule } from './embeddings/embeddings.module.js';
 import { VectorStorageModule } from './vector-storage/vector-storage.module.js';
+import { IngestionModule } from './ingestion/ingestion.module.js';
 
 @Module({
   imports: [
@@ -26,6 +27,7 @@ import { VectorStorageModule } from './vector-storage/vector-storage.module.js';
     AiModule,
     EmbeddingsModule,
     VectorStorageModule,
+    IngestionModule,
   ],
 })
 export class AppModule {}
