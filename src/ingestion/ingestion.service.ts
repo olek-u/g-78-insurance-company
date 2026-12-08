@@ -19,7 +19,8 @@ export class IngestionService {
     //   Очистить файл от мусора
     const cleanedText: string = this.cleanService.cleanText(text);
     //   Поделить на чанки
-    const chunks: string[] = this.chunkingService.getChunks(cleanedText);
+
+    const chunks: string[] = this.chunkingService.chunkBySizeWithOverlap(cleanedText);
     //   Преобразовать в payload
     const payloads: object[] = this.mapChunksToPayloads(chunks);
     //   Cохранить в векторную БД
