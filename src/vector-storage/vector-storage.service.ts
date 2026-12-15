@@ -3,6 +3,7 @@ import { QdrantClient } from './qdrant/qdrant.client.js';
 import {EmbeddingsService} from '../embeddings/embeddings.servise.js';
 import { QdrantPoint } from './qdrant/types/qdrant-point.js';
 import { randomUUID } from 'node:crypto';
+import { QdrantResult } from './qdrant/types/qdrant-result.js';
 
 @Injectable()
 export class VectorStorageService {
@@ -40,5 +41,14 @@ export class VectorStorageService {
     }
 
     return points;
+  }
+
+  async getRelevantChunks(embedding: number[]): Promise<string[]> {
+    const relevantChunks: QdrantResult[] =
+      await this.client.getRelevantChunks(embedding);
+
+    return relevantChunks.map(
+      (result: QdrantResult): string => result.payload.text,
+    );
   }
 }

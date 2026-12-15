@@ -41,7 +41,8 @@ export class CleanService {
   }
 
   private removeHorizontalLines(text: string): string {
-    return text.replace(/^—+\s*$/gm, '');
+    //return text.replace(/^—+\s*$/gm, '');
+    return text.replace(/^\s*—+\s*$/gm, '');
   }
 
   private collapseEmptyLines(text: string): string {
